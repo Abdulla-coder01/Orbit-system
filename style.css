@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #050510; /* Quyosh va Oy mutloq o'chmaydi */
+}
+
+/* FAQAT YULDUZLAR UCHUN MUSTAQIL QATLAM */
+.yulduzlar {
+  position: fixed; /* absolute o'rniga fixed butun ekranga mixlaydi */
+  top: 0;
+  left: 0;
+  width: 100vw;   /* Ekranning to'liq kengligi */
+  height: 100vh;  /* Ekranning to'liq balandligi */
+  z-index: 0;     /* Eng orqa qatlamga joylash */
+  
+  /* Ko'p sonli yorqin mayda yulduzlar */
+  background-image: 
+    radial-gradient(circle, #ffffff 1px, transparent 2px),
+    radial-gradient(circle, #ffffff 1.5px, transparent 3px),
+    radial-gradient(circle, rgba(255,255,255,0.8) 2px, transparent 4px);
+  
+  background-size: 300px 300px, 200px 200px, 250px 250px;
+  background-position: 10px 20px, 50px 100px, 150px 70px;
+  
+  /* Animatsiyani qayta ulash */
+  animation: yulduzlarMiltillashi 2.5s ease-in-out infinite alternate;
+}
+
+/* MARKAZDAGI QUYOSH */
+.quyosh {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 10; /* Yulduzlarning ustida turishini kafolatlaydi */
+  background: radial-gradient(circle, #ffffff 0%, #ffea00 30%, #ff6a00 70%, #cc2b00 100%);
+  box-shadow: 
+    0 0 25px #ffea00, 
+    0 0 50px #ff6a00, 
+    0 0 90px rgba(255, 106, 0, 0.7);
+}
+
+/* KULRANG ORBITA CHIZIQLARI */
+.orbita {
+  width: 280px;
+  height: 280px;
+  border: 1.5px solid rgba(128, 128, 128, 0.4); /* O'rtadan o'tuvchi chiziq */
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: oyAylanishi 6s linear infinite;
+}
+
+/* ORBITADAGI OY */
+.oy {
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle, #e0e0e0, #888888);
+  border-radius: 50%;
+  position: absolute;
+  top: -13px; /* Chiziq qoq ichidan o'tishi uchun */
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+/* FAOL MILTILLASH ANIMATSIYASI */
+@keyframes yulduzlarMiltillashi {
+  0% { 
+    opacity: 0.05; /* Butunlay o'chish darajasiga keladi */
+    filter: brightness(0.4);
+  }
+  100% { 
+    opacity: 1;    /* To'liq charxlab yonadi */
+    filter: brightness(1.5);
+  }
+}
+
+/* OYNING AYLANISH ANIMATSIYASI */
+@keyframes oyAylanishi {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.yulduzlar.uzoqdagi {
+  background-image: radial-gradient(circle, #ffffff 0.8px, transparent 1.5px);
+  background-size: 200px 200px;
+  background-position: 10px 30px;
+  animation-delay: 0s; /* Birinchi bo'lib boshlanadi */
+}
+
+/* 2-GURUH: O'RTADAGI O'RTAChA YULDUZLAR */
+.yulduzlar.ortadagi {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.2px, transparent 2.5px);
+  background-size: 280px 280px;
+  background-position: 80px 140px;
+  animation-delay: 0.75s; /* 1 soniyadan keyin boshlanadi */
+}
+
+/* 3-GURUH: QUYOSHGA YAQLN VA YORQIN YULDUZLAR */
+.yulduzlar.yaqindagi {
+  background-image: radial-gradient(circle, #ffffff 1.8px, transparent 4px);
+  background-size: 350px 350px;
+  background-position: 190px 70px;
+  animation-delay: 1s; /* 2 soniyadan keyin boshlanadi */
+}
